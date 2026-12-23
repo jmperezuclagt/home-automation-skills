@@ -8,6 +8,7 @@ Thanks for improving these skills. They are meant to stay **generic, safe, and r
   `<FINANCE_AGGREGATOR>`, `<EMAIL_ADDRESS>`, `<TIMEZONE>`, `<HOME_ADDRESS>`, `<VPS_HOST>`, `<LAN_CIDR>`, `<GPU_HOST_ALIAS>`).
 - Keep read-only as the default. Any state-changing step must be labeled **[CONFIRM]** and explain how to undo it.
 - Write original prose. Do not paste third-party copyrighted text or vendor documentation verbatim; link to it instead.
+- Clean-room rule: credit an outside project only as an optional, separate tool with its license named. Never copy code or tables from it, and never copy AGPL or other copyleft code into this MIT repository; link to it instead.
 
 ## Adding or editing a skill
 1. Copy `templates/SKILL_TEMPLATE.md` to `skills/<slug>/SKILL.md`.

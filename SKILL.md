@@ -1,6 +1,6 @@
 ---
 name: home-life-automation-skills
-description: Master index and router for seventeen home and life automation skills (security sweeps, VPN setup and leak testing, mining, live usage widget, solar/grid, 3D printing, overnight property reports, health, finance, estate, life-ops, and job search). Load this first, pick the matching skill, then follow its SKILL.md.
+description: Master index and router for nineteen home and life automation skills (security sweeps, VPN setup and leak testing, mining, live usage widget, solar/grid, 3D printing, overnight property reports, health, finance, estate, life-ops, and job search). Load this first, pick the matching skill, then follow its SKILL.md.
 category: index
 platforms: [cloud-agent, macOS, Windows, Linux]
 provenance: battle-tested
@@ -32,7 +32,7 @@ Use the shared placeholders defined in [README.md](README.md): `<MAC_USER>`, `<W
 | "Is my Mac clean?" / persistence, launch items | [mac-antivirus-sweep](skills/mac-antivirus-sweep/SKILL.md) |
 | "Is my Windows PC clean?" / Defender, startup items, extensions | [windows-antivirus-sweep](skills/windows-antivirus-sweep/SKILL.md) |
 | Data breaches, people-search sites, credit freezes, identity exposure | [dark-web-sweep](skills/dark-web-sweep/SKILL.md) |
-| Slow internet, double NAT, router/IoT/smart-TV safety | [router-security-check](skills/router-security-check/SKILL.md) |
+| Slow internet, double NAT, router/IoT/smart-TV safety, optional outside-in exposure check of your own address | [router-security-check](skills/router-security-check/SKILL.md) |
 | Safe, legal peer-to-peer downloads behind a VPN | [torrent-security-automation](skills/torrent-security-automation/SKILL.md) |
 | Set up a VPN, "is my VPN leaking?", kill switch, split tunneling, private DNS/ad blocking, remote access to home devices | [vpn-security-setup](skills/vpn-security-setup/SKILL.md) |
 | Running your own miner, guardrails, status widget | [create-your-own-miner](skills/create-your-own-miner/SKILL.md) |
@@ -42,9 +42,11 @@ Use the shared placeholders defined in [README.md](README.md): `<MAC_USER>`, `<W
 | Overnight camera review, "what happened outside last night?", property/service-visit reports | [overnight-property-report](skills/overnight-property-report/SKILL.md) |
 | Health tracking, nutrition logging, fitness dashboard | [health-dashboard](skills/health-dashboard/SKILL.md) |
 | Everyday admin: purchases, card perks, charge lookups, forms | [jarvis-life-ops](skills/jarvis-life-ops/SKILL.md) |
-| Ongoing money monitoring and alerts | [personal-finance-monitor](skills/personal-finance-monitor/SKILL.md) |
+| Ongoing money monitoring and alerts, CSV subscription audit | [personal-finance-monitor](skills/personal-finance-monitor/SKILL.md) |
 | "Did my refund arrive?" | [amazon-returns-audit](skills/amazon-returns-audit/SKILL.md) |
 | Beneficiaries, trust funding, estate paperwork | [trust-estate-check](skills/trust-estate-check/SKILL.md) |
+| Watching local marketplaces for items to buy, deal alerts and price comps (alert-only) | [marketplace-deal-radar](skills/marketplace-deal-radar/SKILL.md) |
+| "How much life insurance do I need?" (educational DIME estimate) | [life-insurance-needs](skills/life-insurance-needs/SKILL.md) |
 | Job postings, applications, interview prep, recruiter alerts | [job-search-assistant](skills/job-search-assistant/SKILL.md) |
 
 ### Common compositions

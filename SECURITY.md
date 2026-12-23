@@ -39,6 +39,13 @@ and admin UIs are never published on a public address; VPN client configs, QR co
 committed, pasted into chat, or logged. Telemetry skills (the usage widget) are read-only, bind any local web server to loopback, and publish only snapshots that
 contain no hostnames, addresses, usernames, or paths.
 
+## Outside-in checks, Tor, and exports
+
+- **Own targets only.** The optional external self-exposure check (router skill) and the optional Tor `.onion` lookup (dark-web skill) run only against a WAN address, domain, or identifier the owner owns, confirmed first. Local runners bind to `127.0.0.1`; the owner's public address is never printed in shared reports; runners are shut down afterward.
+- **Disclose lookups.** Some checks send the target name to public lookup services. Tell the owner before running.
+- **Delete sensitive exports.** A bank or card CSV used by the finance skill is reviewed on a copy and deleted when finished.
+- **Clean-room credits.** External projects are optional, separate tools credited with their license; none are bundled and no copyleft code is copied.
+
 ## Mining and hardware boundary
 
 Mining skills use only auditable code you wrote or reviewed, only a **public receiving address**, and never a seed phrase

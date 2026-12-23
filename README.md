@@ -1,6 +1,6 @@
 # Home & Life Automation Skills
 
-**Seventeen modular, production-minded skills for AI agents that run a household:** security sweeps, home energy and hardware, health,
+**Nineteen modular, production-minded skills for AI agents that run a household:** security sweeps, home energy and hardware, health,
 finance, estate paperwork, and a career pipeline. Every skill is a self-contained `SKILL.md` with prerequisites, a step-by-step workflow, safety guardrails,
 an output template, and troubleshooting — distilled from real, running automations and **fully sanitized** (no personal data, secrets, or identifiers).
 
@@ -31,6 +31,7 @@ flowchart TD
     SEC --> S4[router-security-check]
     SEC --> S5[torrent-security-automation]
     SEC --> S6[vpn-security-setup]
+    S4 -. optional external check .-> S6
 
     HOME --> H1[create-your-own-miner]
     HOME --> H2[solar-grid-monitor]
@@ -44,6 +45,8 @@ flowchart TD
     M1 --> M2[personal-finance-monitor]
     M1 --> M3[trust-estate-check]
     M1 --> M4[amazon-returns-audit]
+    M2 --> M5[life-insurance-needs]
+    M1 --> M6[marketplace-deal-radar]
 
     CAR --> C1[job-search-assistant]
 
@@ -82,6 +85,8 @@ Data flows: *sources* (shell on a host, mailbox, read-only finance connector, pu
 | 15 | [`amazon-returns-audit`](skills/amazon-returns-audit/SKILL.md) | finance | cloud agent | battle-tested | read-only | Match returns to refunds across mail, cards, and retailer site |
 | 16 | [`trust-estate-check`](skills/trust-estate-check/SKILL.md) | life-ops | cloud agent | battle-tested | read-only | Beneficiary audit, trust funding check, deadlines, no-purchase cost options |
 | 17 | [`job-search-assistant`](skills/job-search-assistant/SKILL.md) | career | cloud agent | battle-tested | read-write + confirm | ATS collection, filters, shortlists, interview prep, recruiter-reply alerts |
+| 18 | [`marketplace-deal-radar`](skills/marketplace-deal-radar/SKILL.md) | life-ops | macOS/Linux/Windows | design-only | read-only | Alert-only watching of local marketplaces for items you want, simple deal scoring against comparable listings, loopback-only setup; you always contact sellers yourself |
+| 19 | [`life-insurance-needs`](skills/life-insurance-needs/SKILL.md) | finance | macOS/Linux/Windows | design-only | read-only | Offline DIME (Debt, Income, Mortgage, Education) coverage-gap estimate with 5/10/15-year sensitivity; educational only, not a quote |
 
 **Provenance legend** — *battle-tested*: run in a real setup. *adapted*: generalized from a related workflow. *design-only*: specified and partly prepared, not yet fully deployed.
 
@@ -90,13 +95,15 @@ The finance skill is extracted from the life-ops assistant's account-aggregation
 The VPN skill's reference stack was built and smoke-tested locally but not deployed to a live cloud VM (hence `design-only`); its leak, DNS, and kill-switch tests also apply to any commercial VPN client.
 The usage widget is read-only: it observes machines and never starts, stops, or throttles anything.
 
+The finance skill also has an optional **CSV subscription audit**, the dark-web skill an optional **Tor `.onion` lookup** (owner's own identifiers only), and the router skill an optional **external self-exposure check** (own WAN address or owned domain only). Skills credit outside projects only as optional, separate tools with their licenses; nothing from them is bundled, and the copyleft (AGPL) ones are linked, never copied.
+
 ## Taxonomy
 | Category | Skills | Shared pattern |
 |---|---|---|
 | security | 1–6 | Inspect → classify by severity → coverage matrix → owner-run remediation |
 | home | 7–11 | Measure → guardrail → persist → report status JSON |
 | health | 12 | Local-first data, read-only ingestion, no diagnosis |
-| finance / life-ops | 13–16 | Reconcile multiple sources → evidence-backed answer → owner confirmation |
+| finance / life-ops | 13–16, 18–19 | Reconcile multiple sources → evidence-backed answer → owner confirmation |
 | career | 17 | Collect public data → filter → shortlist → confirm before applying |
 
 ## Quickstart
@@ -118,6 +125,7 @@ The usage widget is read-only: it observes machines and never starts, stops, or 
 | `<FINANCE_AGGREGATOR>` | Read-only account-linking provider |
 | `<EMAIL_ADDRESS>` | Mailbox used for notices and receipts |
 | `<HOME_ADDRESS>` | Service/mailing address (kept out of artifacts) |
+| `<OWNER_WAN_IP>` / `<OWNED_DOMAIN>` | Your own public address / a domain you own, for the optional external exposure check only (never shared) |
 | `<UTILITY>`, `<PEAK_START>`, `<PEAK_END>` | Utility and time-of-use windows |
 | `<TIMEZONE>` | Your IANA time zone |
 | `<CAMERA_PORTAL_URL>` / `<CLIPS_DIR>` | Camera vendor web portal / local folder for downloaded clips |
@@ -133,7 +141,7 @@ The usage widget is read-only: it observes machines and never starts, stops, or 
 ## Repository layout
 ```text
 SKILL.md                 master router / index
-skills/<slug>/SKILL.md   17 skills
+skills/<slug>/SKILL.md   19 skills
 templates/               skill template
 docs/ARCHITECTURE.md     design principles and data flow
 scripts/validate-skills.sh  structural validator

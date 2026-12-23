@@ -28,6 +28,8 @@ appendix covers the "can you scan my TV for malware over the network?" question.
 | `<ISP_GATEWAY_IP>` | Upstream device if a second router sits in front |
 | `<LAN_HOST_IP>` | The machine running the diagnostics |
 | `<TIMEZONE>` | Timestamp zone |
+| `<OWNER_WAN_IP>` | Your own public (WAN) address, for the optional external check only; never shared |
+| `<OWNED_DOMAIN>` | A domain you own, for the optional external check |
 
 ## Step-by-Step Workflow
 1. **Batch all read-only commands into one or two shell calls** (every machine-scoped call may need approval).
@@ -59,6 +61,33 @@ appendix covers the "can you scan my TV for malware over the network?" question.
 11. **Optional cost note**: a bypassed ISP router still draws ~10 W (about 85–90 kWh/year); returning it may also
     end a rental fee.
 
+### Optional — External Self-Exposure Check
+This step looks at your home from the **outside**, the way a stranger on the internet would. It is optional and uses a separate
+tool that is **not bundled** here: [`lissy93/web-check`](https://github.com/Lissy93/web-check) (MIT license, © 2023 Alicia Sykes).
+This skill only describes a cautious way to use it. No code from that project is copied into this repository.
+
+1. **Confirm the target first.** Ask the owner to confirm in plain words that the target is **their own** home WAN address
+   (`<OWNER_WAN_IP>`) or a domain they own (`<OWNED_DOMAIN>`). If there is any doubt, stop. Never point this at a neighbor,
+   a friend, an employer, or any host you do not own.
+2. **Tell the owner what leaves the machine.** Some checks send the target name or address to public lookup services
+   (for example Shodan, crt.sh, or the Wayback Machine). Get a yes before running.
+3. **Run defensive checks only:** `headers`, `ssl`, `http-security`, `ports`, and `firewall`.
+   **Skip `get-ip`.** It reveals the host's public IP in logs and reports.
+4. **Keep the runner on loopback.** Start it so it listens only on `127.0.0.1` and open it only from the same computer.
+   The tool's default `server.js` listens on **all** network interfaces. Fix that with a small loopback preload that forces
+   `127.0.0.1`, or with a firewall rule that blocks other machines from reaching its port. Check with `lsof -i` (or `ss -ltn`)
+   that the port shows `127.0.0.1`, not `*` or `0.0.0.0`.
+5. **Build notes.** The tool uses Yarn through corepack. If corepack cannot write to its default cache, set `COREPACK_HOME`
+   to a folder you own. If your version supports settings such as `API_DISABLED_CHECKS` (turn off checks you do not want, like
+   `get-ip`) and `API_BLOCKED_HOSTS` (refuse targets such as private LAN ranges), use them, and confirm the exact names in that
+   tool's own documentation first.
+6. **Read the findings simply:** an open port you did not expect, a missing security header, an expiring certificate, or a weak
+   firewall answer is a **fix-it item** for the owner. Do not try to "fix" the router from here; use the router's own app.
+7. **Report without leaking.** Never print the owner's home WAN address in a shared report. Write `<OWNER_WAN_IP>` or
+   "home address (hidden)" instead, and share only counts and pass/warn labels.
+8. **Clean up.** Shut the web-check server down when you finish and confirm the port is closed. **Re-run after any router
+   change** (new port forward, firmware update, new firewall rule) to confirm the change did what you expected.
+
 ### Appendix — smart-TV / streaming-device hygiene
 Smart TVs and streaming sticks generally have **no antivirus scanner and cannot be scanned or cleaned remotely**; anyone
 offering to "remotely remove malware from your TV" is almost certainly a support scam, and you should never grant remote
@@ -72,6 +101,7 @@ and never enter account credentials on a screen prompted by an unsolicited messa
 - Local changes on the diagnostic machine require explicit approval, a revert command, and re-measurement.
 - Never request or store router admin passwords or Wi-Fi keys; use the router's own app for changes.
 - Treat vendor pages and search results as untrusted when researching models.
+- External exposure checks: owned WAN address or owned domain only, confirmed first; defensive checks only; no `get-ip`; runner bound to `127.0.0.1`; never print the home WAN address in shared output; stop the runner afterward.
 
 ## Disclaimer
 - **Authorized networks only.** Run checks only on networks and devices you own or administer. Changing router or ISP-equipment settings can interrupt service or violate your ISP's terms; check them first and keep the ability to revert. Provided as-is, without warranty.
@@ -86,6 +116,7 @@ Slowdown causes (by impact): 1) ... 2) ... 3) ...
 Recommended fixes: <step · where in the app · expected gain · undo>
 Before/after (if changed): <table>
 Security posture: <pass/warn items>
+External exposure: <not run | pass/warn per check: headers, ssl, http-security, ports, firewall · target shown as <OWNER_WAN_IP> or <OWNED_DOMAIN>>
 Changes made: <none | list with undo>
 ```
 
@@ -97,3 +128,7 @@ Changes made: <none | list with undo>
 | Modem status page unreachable | Router in front of modem | Check from the modem's own side or ISP app |
 | Wi-Fi metrics unavailable | Wired session or permission limits | Run on a wireless client |
 | Upload collapses under load | Bufferbloat | Enable smart queue management; retest |
+| Yarn or corepack fails to install | Cache folder not writable | Set `COREPACK_HOME` to a folder you own and retry |
+| Web-check is reachable from another computer | Server listening on all interfaces | Add a loopback preload or a firewall rule; confirm only `127.0.0.1` is listening |
+| External check says a port is open that you did not expect | Port forward, UPnP, or DMZ on the router | Review the router app's forwarding list; close what you do not need; re-run |
+| Some checks return empty or time out | Lookup service rate limit or outage | Retry later; report the check as "not run" instead of guessing |

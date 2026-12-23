@@ -13,6 +13,8 @@ safety: read-only
 Create a single place for daily health habits and data: a **single-file, offline-capable web app** with six tabs, packaged
 as a native wrapper so data stays on the owner's devices and is never published online.
 
+To organize raw medical records and lab reports offline, see [medical-record-organizer](../medical-record-organizer/SKILL.md).
+
 ## Prerequisites
 - A modern browser engine for rendering and screenshot testing (headless Chromium + Playwright).
 - Apple Health access through a connector or a local export, **read-only** and owner-approved per data type.

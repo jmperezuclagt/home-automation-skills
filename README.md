@@ -1,7 +1,7 @@
 # Home & Life Automation Skills
 
-**Nineteen modular, production-minded skills for AI agents that run a household:** security sweeps, home energy and hardware, health,
-finance, estate paperwork, and a career pipeline. Every skill is a self-contained `SKILL.md` with prerequisites, a step-by-step workflow, safety guardrails,
+**Twenty-two modular, production-minded skills for AI agents that run a household:** security sweeps, home energy and hardware, health,
+finance, estate paperwork, a career pipeline, and youth coaching. Every skill is a self-contained `SKILL.md` with prerequisites, a step-by-step workflow, safety guardrails,
 an output template, and troubleshooting — distilled from real, running automations and **fully sanitized** (no personal data, secrets, or identifiers).
 
 > This is a public-facing showcase of how to architect safe, real-world AI automation: read-only by default, human confirmation for anything
@@ -40,6 +40,8 @@ flowchart TD
     HOME --> H5[ai-gpu-cpu-usage-widget]
 
     HLTH --> L1[health-dashboard]
+    HLTH --> L2[medical-record-organizer]
+    L1 -. organize raw records .-> L2
 
     MON --> M1[jarvis-life-ops]
     M1 --> M2[personal-finance-monitor]
@@ -47,8 +49,11 @@ flowchart TD
     M1 --> M4[amazon-returns-audit]
     M2 --> M5[life-insurance-needs]
     M1 --> M6[marketplace-deal-radar]
+    MON --> M7[youth-basketball-playbook]
 
     CAR --> C1[job-search-assistant]
+    CAR --> C2[resume-and-ats-prep]
+    C1 -. résumé and interview prep .-> C2
 
     subgraph Guardrails
       G1[Read-only default]
@@ -87,6 +92,9 @@ Data flows: *sources* (shell on a host, mailbox, read-only finance connector, pu
 | 17 | [`job-search-assistant`](skills/job-search-assistant/SKILL.md) | career | cloud agent | battle-tested | read-write + confirm | ATS collection, filters, shortlists, interview prep, recruiter-reply alerts |
 | 18 | [`marketplace-deal-radar`](skills/marketplace-deal-radar/SKILL.md) | life-ops | macOS/Linux/Windows | design-only | read-only | Alert-only watching of local marketplaces for items you want, simple deal scoring against comparable listings, loopback-only setup; you always contact sellers yourself |
 | 19 | [`life-insurance-needs`](skills/life-insurance-needs/SKILL.md) | finance | macOS/Linux/Windows | design-only | read-only | Offline DIME (Debt, Income, Mortgage, Education) coverage-gap estimate with 5/10/15-year sensitivity; educational only, not a quote |
+| 20 | [`resume-and-ats-prep`](skills/resume-and-ats-prep/SKILL.md) | career | macOS/Linux/Windows + cloud agent | design-only | read-only | ATS-safe résumés, honest achievement bullets, job-posting match matrix, cover letters, STAR stories, offer comparison |
+| 21 | [`medical-record-organizer`](skills/medical-record-organizer/SKILL.md) | health | macOS/Linux/Windows | design-only | read-only + confirm | Local-only organizing of raw medical records: numbered folders, sealed originals, sourced notes, to-check list, summaries and lab trends |
+| 22 | [`youth-basketball-playbook`](skills/youth-basketball-playbook/SKILL.md) | life-ops | macOS/Linux/Windows | design-only | read-only | Simple youth plays, fair rotation and playing-time checks, printable one-play-per-page sheets, no real rosters |
 
 **Provenance legend** — *battle-tested*: run in a real setup. *adapted*: generalized from a related workflow. *design-only*: specified and partly prepared, not yet fully deployed.
 
@@ -102,9 +110,9 @@ The finance skill also has an optional **CSV subscription audit**, the dark-web 
 |---|---|---|
 | security | 1–6 | Inspect → classify by severity → coverage matrix → owner-run remediation |
 | home | 7–11 | Measure → guardrail → persist → report status JSON |
-| health | 12 | Local-first data, read-only ingestion, no diagnosis |
-| finance / life-ops | 13–16, 18–19 | Reconcile multiple sources → evidence-backed answer → owner confirmation |
-| career | 17 | Collect public data → filter → shortlist → confirm before applying |
+| health | 12, 21 | Local-first data, read-only ingestion, no diagnosis |
+| finance / life-ops | 13–16, 18–19, 22 | Reconcile multiple sources → evidence-backed answer → owner confirmation |
+| career | 17, 20 | Collect public data → filter → shortlist → confirm before applying; tailor honest résumés and prep interviews |
 
 ## Quickstart
 1. **Pick a skill:** open [SKILL.md](SKILL.md) (the router) or browse `skills/<slug>/SKILL.md`.
@@ -141,7 +149,7 @@ The finance skill also has an optional **CSV subscription audit**, the dark-web 
 ## Repository layout
 ```text
 SKILL.md                 master router / index
-skills/<slug>/SKILL.md   19 skills
+skills/<slug>/SKILL.md   22 skills
 templates/               skill template
 docs/ARCHITECTURE.md     design principles and data flow
 scripts/validate-skills.sh  structural validator

@@ -32,12 +32,12 @@ payment/payout addresses, so a dashboard or summarizer can read them safely.
 ## Extending
 Add a skill by copying `templates/SKILL_TEMPLATE.md`, filling every section, labeling provenance honestly, and registering it in the router table and README.
 
-## Skill map (19 skills)
+## Skill map (22 skills)
 ```mermaid
 flowchart LR
     ROUTER[SKILL.md router] --> SEC["Security: 6 skills"]
     ROUTER --> HOME["Home and hardware: 5 skills"]
-    ROUTER --> REST["Health 1, Money and life admin 6, Career 1"]
+    ROUTER --> REST["Health 2, Money and life admin 7, Career 2"]
 
     SEC --> RSC[router-security-check]
     SEC --> VPN[vpn-security-setup]
@@ -55,6 +55,12 @@ flowchart LR
     MON2 -- "CSV subscription audit" --> OWNER
     RADAR -- "alert-only listings" --> OWNER
     DIME -- "educational estimate" --> OWNER
+    ROUTER --> RESUME[resume-and-ats-prep]
+    ROUTER --> MEDREC[medical-record-organizer]
+    ROUTER --> HOOPS[youth-basketball-playbook]
+    RESUME -- "drafts for owner review, nothing submitted" --> OWNER
+    MEDREC -- "local-only summaries, share only with consent" --> OWNER
+    HOOPS -- "play sheets and rotation plan" --> OWNER
     HOME --> WIDGET[ai-gpu-cpu-usage-widget]
     MINER -- "status JSON and pause reasons" --> WIDGET
     WIDGET -- "headroom and token totals" --> SNAP[Timestamped snapshot page]

@@ -14,6 +14,8 @@ Replace noisy job-board scrolling with a repeatable pipeline: pull postings dire
 (ATS) job boards, filter by role/level/comp/location, dedupe against what's already applied to, keep dated shortlists, prepare interview
 material, and notify on real recruiter responses.
 
+For résumé, ATS, cover letter, and interview-story prep, see [resume-and-ats-prep](../resume-and-ats-prep/SKILL.md).
+
 ## Prerequisites
 - Python 3 (stdlib `urllib/subprocess/concurrent.futures`) or `curl` for public ATS JSON endpoints.
 - Mailbox access for the reply-alert trigger (read-only).

@@ -46,6 +46,12 @@ contain no hostnames, addresses, usernames, or paths.
 - **Delete sensitive exports.** A bank or card CSV used by the finance skill is reviewed on a copy and deleted when finished.
 - **Clean-room credits.** External projects are optional, separate tools credited with their license; none are bundled and no copyleft code is copied.
 
+## Résumés, health records, and youth rosters
+
+- **Résumés stay local.** Real résumés, cover letters, contact details, and application logs live in a private folder outside git. Only fictional samples appear in the repository, and nothing is submitted without the owner reviewing it.
+- **Health records (PHI) stay local.** Medical records, notes, and summaries are kept on the owner's own computer, are never uploaded, pushed, or published without explicit consent that says where they go and who can see them, and are shared only after identifiers are stripped. Local HTML reports must not load external web fonts (for example Google Fonts) or trackers, and web lookups use medical terms only, never names.
+- **No real kids' rosters.** Youth coaching examples use player numbers or fictional names. Real rosters and children's full names or details never go in a public repository, and drafts that contain them are deleted after printing.
+
 ## Mining and hardware boundary
 
 Mining skills use only auditable code you wrote or reviewed, only a **public receiving address**, and never a seed phrase

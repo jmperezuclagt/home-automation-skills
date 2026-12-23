@@ -5,7 +5,7 @@ Thanks for improving these skills. They are meant to stay **generic, safe, and r
 ## Ground rules
 - Follow [SECURITY.md](SECURITY.md). No secrets, no personal data, no real hostnames, addresses, balances, or IDs.
 - Use documented placeholders (`<MAC_USER>`, `<WINDOWS_HOST>`, `<LAN_HOST_IP>`, `<BTC_ADDRESS>`, `<POOL_URL>`,
-  `<FINANCE_AGGREGATOR>`, `<EMAIL_ADDRESS>`, `<TIMEZONE>`, `<HOME_ADDRESS>`).
+  `<FINANCE_AGGREGATOR>`, `<EMAIL_ADDRESS>`, `<TIMEZONE>`, `<HOME_ADDRESS>`, `<VPS_HOST>`, `<LAN_CIDR>`, `<GPU_HOST_ALIAS>`).
 - Keep read-only as the default. Any state-changing step must be labeled **[CONFIRM]** and explain how to undo it.
 - Write original prose. Do not paste third-party copyrighted text or vendor documentation verbatim; link to it instead.
 

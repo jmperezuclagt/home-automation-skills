@@ -32,6 +32,13 @@ scheduling, checksum verification, and transfers of content you have the right t
 distributions, public-domain works, open datasets). It contains no instructions for sourcing copyrighted material and agents
 using it must decline such requests.
 
+## Network exposure boundary
+
+The VPN skill builds infrastructure that touches firewalls, DNS, and remote access. Public exposure is limited to the single VPN listen port; DNS resolvers
+and admin UIs are never published on a public address; VPN client configs, QR codes, private/preshared keys, mesh auth keys, and admin passwords are secrets and are never
+committed, pasted into chat, or logged. Telemetry skills (the usage widget) are read-only, bind any local web server to loopback, and publish only snapshots that
+contain no hostnames, addresses, usernames, or paths.
+
 ## Mining and hardware boundary
 
 Mining skills use only auditable code you wrote or reviewed, only a **public receiving address**, and never a seed phrase

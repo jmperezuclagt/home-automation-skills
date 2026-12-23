@@ -1,6 +1,6 @@
 # Home & Life Automation Skills
 
-**Fifteen modular, production-minded skills for AI agents that run a household:** security sweeps, home energy and hardware, health,
+**Seventeen modular, production-minded skills for AI agents that run a household:** security sweeps, home energy and hardware, health,
 finance, estate paperwork, and a career pipeline. Every skill is a self-contained `SKILL.md` with prerequisites, a step-by-step workflow, safety guardrails,
 an output template, and troubleshooting — distilled from real, running automations and **fully sanitized** (no personal data, secrets, or identifiers).
 
@@ -30,11 +30,13 @@ flowchart TD
     SEC --> S3[dark-web-sweep]
     SEC --> S4[router-security-check]
     SEC --> S5[torrent-security-automation]
+    SEC --> S6[vpn-security-setup]
 
     HOME --> H1[create-your-own-miner]
     HOME --> H2[solar-grid-monitor]
     HOME --> H3[bambu-3d-printer]
     HOME --> H4[overnight-property-report]
+    HOME --> H5[ai-gpu-cpu-usage-widget]
 
     HLTH --> L1[health-dashboard]
 
@@ -68,30 +70,34 @@ Data flows: *sources* (shell on a host, mailbox, read-only finance connector, pu
 | 3 | [`dark-web-sweep`](skills/dark-web-sweep/SKILL.md) | security | cloud agent | battle-tested | read-only + confirm | Breach lookups, inbox notices, data-broker opt-outs, credit freezes, public-record checks |
 | 4 | [`router-security-check`](skills/router-security-check/SKILL.md) | security | macOS/Linux/Windows | battle-tested | read-only | Topology, double NAT, bufferbloat, Wi-Fi, DNS, security posture, smart-TV appendix |
 | 5 | [`torrent-security-automation`](skills/torrent-security-automation/SKILL.md) | security | Docker | design-only | read-only + confirm | VPN kill switch, client hardening, malware hygiene, bandwidth schedule |
-| 6 | [`create-your-own-miner`](skills/create-your-own-miner/SKILL.md) | home | macOS + Windows | battle-tested | read-write + confirm | Auditable solo BTC miner, TOU/thermal/VRAM guardrails, persistence, widget |
-| 7 | [`solar-grid-monitor`](skills/solar-grid-monitor/SKILL.md) | home | cloud agent | battle-tested | read-only | Interval-data analysis, rate plans, hardware-degradation watchdog |
-| 8 | [`bambu-3d-printer`](skills/bambu-3d-printer/SKILL.md) | home | cloud agent + Mac | battle-tested | read-write + confirm | CadQuery/OpenSCAD to validated STL/3MF and slicer hand-off |
-| 9 | [`overnight-property-report`](skills/overnight-property-report/SKILL.md) | home | cloud agent + browser | battle-tested | read-only | Unfiltered camera event history by date, per-clip downloads, independent visual review, nearby official crime reports and neighborhood camera posts, morning report or alert-only mode |
-| 10 | [`health-dashboard`](skills/health-dashboard/SKILL.md) | health | macOS/iOS | battle-tested | read-only | Local-first six-tab dashboard, macro estimates, read-only health data |
-| 11 | [`jarvis-life-ops`](skills/jarvis-life-ops/SKILL.md) | life-ops | cloud agent | battle-tested | read-only + confirm | Purchase/perk audits, charge lookups, vendor and fee checks, paperwork packets |
-| 12 | [`personal-finance-monitor`](skills/personal-finance-monitor/SKILL.md) | finance | cloud agent | adapted | read-only | Duplicates, fees, subscriptions, refunds, net-worth reconciliation, alerts |
-| 13 | [`amazon-returns-audit`](skills/amazon-returns-audit/SKILL.md) | finance | cloud agent | battle-tested | read-only | Match returns to refunds across mail, cards, and retailer site |
-| 14 | [`trust-estate-check`](skills/trust-estate-check/SKILL.md) | life-ops | cloud agent | battle-tested | read-only | Beneficiary audit, trust funding check, deadlines, no-purchase cost options |
-| 15 | [`job-search-assistant`](skills/job-search-assistant/SKILL.md) | career | cloud agent | battle-tested | read-write + confirm | ATS collection, filters, shortlists, interview prep, recruiter-reply alerts |
+| 6 | [`vpn-security-setup`](skills/vpn-security-setup/SKILL.md) | security | macOS/Linux/Windows + cloud VM | design-only | read-write + confirm | Self-hosted WireGuard + private filtered DNS on a free-tier VM, mesh subnet router/exit node, leak/kill-switch/split-tunnel tests for any VPN |
+| 7 | [`create-your-own-miner`](skills/create-your-own-miner/SKILL.md) | home | macOS + Windows | battle-tested | read-write + confirm | Auditable solo BTC miner, TOU/thermal/VRAM guardrails, persistence, widget |
+| 8 | [`solar-grid-monitor`](skills/solar-grid-monitor/SKILL.md) | home | cloud agent | battle-tested | read-only | Interval-data analysis, rate plans, hardware-degradation watchdog |
+| 9 | [`bambu-3d-printer`](skills/bambu-3d-printer/SKILL.md) | home | cloud agent + Mac | battle-tested | read-write + confirm | CadQuery/OpenSCAD to validated STL/3MF and slicer hand-off |
+| 10 | [`overnight-property-report`](skills/overnight-property-report/SKILL.md) | home | cloud agent + browser | battle-tested | read-only | Unfiltered camera event history by date, per-clip downloads, independent visual review, nearby official crime reports and neighborhood camera posts, morning report or alert-only mode |
+| 11 | [`ai-gpu-cpu-usage-widget`](skills/ai-gpu-cpu-usage-widget/SKILL.md) | home | macOS + Windows/Linux GPU host | battle-tested | read-only + confirm | Live CPU/GPU/VRAM/RAM/power panel across machines, local-LLM headroom, miner/AI process shares, token totals, labeled snapshots |
+| 12 | [`health-dashboard`](skills/health-dashboard/SKILL.md) | health | macOS/iOS | battle-tested | read-only | Local-first six-tab dashboard, macro estimates, read-only health data |
+| 13 | [`jarvis-life-ops`](skills/jarvis-life-ops/SKILL.md) | life-ops | cloud agent | battle-tested | read-only + confirm | Purchase/perk audits, charge lookups, vendor and fee checks, paperwork packets |
+| 14 | [`personal-finance-monitor`](skills/personal-finance-monitor/SKILL.md) | finance | cloud agent | adapted | read-only | Duplicates, fees, subscriptions, refunds, net-worth reconciliation, alerts |
+| 15 | [`amazon-returns-audit`](skills/amazon-returns-audit/SKILL.md) | finance | cloud agent | battle-tested | read-only | Match returns to refunds across mail, cards, and retailer site |
+| 16 | [`trust-estate-check`](skills/trust-estate-check/SKILL.md) | life-ops | cloud agent | battle-tested | read-only | Beneficiary audit, trust funding check, deadlines, no-purchase cost options |
+| 17 | [`job-search-assistant`](skills/job-search-assistant/SKILL.md) | career | cloud agent | battle-tested | read-write + confirm | ATS collection, filters, shortlists, interview prep, recruiter-reply alerts |
 
 **Provenance legend** — *battle-tested*: run in a real setup. *adapted*: generalized from a related workflow. *design-only*: specified and partly prepared, not yet fully deployed.
 
 **Notes on scope** — The retailer skill audits returns and refunds (the source workflow did not monitor streaming video); a smart-TV hygiene appendix lives in the router skill.
 The finance skill is extracted from the life-ops assistant's account-aggregation pattern. The torrent skill is strictly **legal P2P hygiene**.
+The VPN skill's reference stack was built and smoke-tested locally but not deployed to a live cloud VM (hence `design-only`); its leak, DNS, and kill-switch tests also apply to any commercial VPN client.
+The usage widget is read-only: it observes machines and never starts, stops, or throttles anything.
 
 ## Taxonomy
 | Category | Skills | Shared pattern |
 |---|---|---|
-| security | 1–5 | Inspect → classify by severity → coverage matrix → owner-run remediation |
-| home | 6–9 | Measure → guardrail → persist → report status JSON |
-| health | 10 | Local-first data, read-only ingestion, no diagnosis |
-| finance / life-ops | 11–14 | Reconcile multiple sources → evidence-backed answer → owner confirmation |
-| career | 15 | Collect public data → filter → shortlist → confirm before applying |
+| security | 1–6 | Inspect → classify by severity → coverage matrix → owner-run remediation |
+| home | 7–11 | Measure → guardrail → persist → report status JSON |
+| health | 12 | Local-first data, read-only ingestion, no diagnosis |
+| finance / life-ops | 13–16 | Reconcile multiple sources → evidence-backed answer → owner confirmation |
+| career | 17 | Collect public data → filter → shortlist → confirm before applying |
 
 ## Quickstart
 1. **Pick a skill:** open [SKILL.md](SKILL.md) (the router) or browse `skills/<slug>/SKILL.md`.
@@ -117,11 +123,17 @@ The finance skill is extracted from the life-ops assistant's account-aggregation
 | `<CAMERA_PORTAL_URL>` / `<CLIPS_DIR>` | Camera vendor web portal / local folder for downloaded clips |
 | `<LOCAL_TZ>` | Local time zone for camera-report timestamps |
 | `<TRASH_DAYS>` / `<STREET_SWEEP_DAY>` | Days trash collection / street sweeping normally happen |
+| `<VPN_PROVIDER>` / `<VPS_HOST>` / `<VPS_USER>` | VPN provider (or self-hosted) / cloud VM public address / VM login |
+| `<LAN_CIDR>` / `<WG_PORT>` | Home subnet to advertise / WireGuard UDP port |
+| `<VPN_NET_CIDR>` / `<DNS_FILTER_IP>` / `<RESOLVER_IP>` / `<LOOPBACK_IP>` / `<ADMIN_UI_PORT>` | Private container network, its DNS filter and resolver addresses, loopback address, local admin UI port |
+| `<GPU_HOST_ALIAS>` / `<LLM_API_URL>` | SSH alias of the GPU machine / local LLM server API base URL |
+| `<LAPTOP_STATUS_FILE>` / `<TOKEN_LOG_ROOT>` | Laptop status-feed JSON path / folder of local assistant logs to total tokens from |
+| `<LOCAL_POLL_S>` / `<REMOTE_POLL_S>` | Widget refresh cadence in seconds |
 
 ## Repository layout
 ```text
 SKILL.md                 master router / index
-skills/<slug>/SKILL.md   15 skills
+skills/<slug>/SKILL.md   17 skills
 templates/               skill template
 docs/ARCHITECTURE.md     design principles and data flow
 scripts/validate-skills.sh  structural validator

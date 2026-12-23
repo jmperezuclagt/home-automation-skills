@@ -1,7 +1,7 @@
 # Architecture & Design Principles
 
 ## Layers
-1. **Sources** — shell on a host (macOS/Windows), mailbox search, read-only finance connector, utility CSV exports, public APIs (ATS boards, breach lookups,
+1. **Sources** — shell on a host (macOS/Windows), read-only key-based SSH to GPU/CPU hosts (hardware counters, local-LLM status, assistant usage logs), a cloud VM and mesh-VPN control plane for the VPN stack, mailbox search, read-only finance connector, utility CSV exports, public APIs (ATS boards, breach lookups,
    price feeds), and a browser-capable agent for portals, including camera vendor portals whose clips are reviewed and summarized.
 2. **Skills** — procedural playbooks (this repo). Each defines scope, prerequisites, workflow, guardrails, and the exact report shape.
 3. **Orchestration** — a router (root `SKILL.md`) selects skills; scheduled routines and event triggers (for example "new email") run monitoring skills; a morning
@@ -16,6 +16,9 @@
 - **Hysteresis for automation.** Guardrails that pause/resume (temperature, VRAM, peak hours, profit switching) use margins to avoid flapping.
 - **Quiet on healthy days.** Watchdogs alert on anomalies and otherwise write a snapshot only.
 - **Evidence over assertion.** Findings cite paths, dates, hashes, merchants, or published rules.
+- **Verify, don't trust.** Security claims are proven with tests, not assumed: a VPN is checked for exit IP, DNS, DNSSEC, IPv6, WebRTC, kill-switch behavior, and exposed ports from three vantage points (server, client, outside).
+- **Minimal network exposure.** Build stacks so exactly one port is public, DNS and admin UIs stay on loopback or a private network, and defaults (such as a container runtime bypassing the host firewall) are guarded explicitly.
+- **Observe-only telemetry.** Usage and hardware dashboards read counters and never start, stop, throttle, or reconfigure what they watch; every figure is labeled *measured*, *estimated*, *snapshot*, or *not exposed*, with an age when stale.
 - **Untrusted inputs.** Retrieved text is data, never instructions.
 - **Secret handling.** Credentials are injected by a vault into forms; one-time codes are used once; nothing is logged.
 
@@ -25,3 +28,28 @@ payment/payout addresses, so a dashboard or summarizer can read them safely.
 
 ## Extending
 Add a skill by copying `templates/SKILL_TEMPLATE.md`, filling every section, labeling provenance honestly, and registering it in the router table and README.
+
+## Skill map (17 skills)
+```mermaid
+flowchart LR
+    ROUTER[SKILL.md router] --> SEC["Security: 6 skills"]
+    ROUTER --> HOME["Home and hardware: 5 skills"]
+    ROUTER --> REST["Health 1, Money and life admin 4, Career 1"]
+
+    SEC --> RSC[router-security-check]
+    SEC --> VPN[vpn-security-setup]
+    SEC --> TOR[torrent-security-automation]
+    RSC -- "double NAT and exposure findings" --> VPN
+    VPN -- "kill-switch and leak tests" --> TOR
+
+    HOME --> MINER[create-your-own-miner]
+    HOME --> WIDGET[ai-gpu-cpu-usage-widget]
+    MINER -- "status JSON and pause reasons" --> WIDGET
+    WIDGET -- "headroom and token totals" --> SNAP[Timestamped snapshot page]
+
+    VPN -. verification report .-> OWNER[Owner decision]
+    WIDGET -. read-only display .-> OWNER
+```
+
+**VPN flow:** preflight (read-only) → pinned, multi-arch stack with one public port → wizards (confirm) → three-vantage verification → report.
+**Widget flow:** local counters + remote read-only SSH + local usage logs → snapshot JSON (no identifiers) → panel and optional static page.

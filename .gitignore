@@ -1,0 +1,19 @@
+# Never commit secrets, local state, or personal data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileconfig
+*.conf
+*.csv
+*.pdf
+*.log
+*.tar.gz
+.DS_Store
+node_modules/
+__pycache__/
+venv/
+data/
+reports/

@@ -1,7 +1,7 @@
 # Architecture & Design Principles
 
 ## Layers
-1. **Sources** — shell on a host (macOS/Windows), read-only key-based SSH to GPU/CPU hosts (hardware counters, local-LLM status, assistant usage logs), a cloud VM and mesh-VPN control plane for the VPN stack, mailbox search, read-only finance connector, utility CSV exports, public APIs (ATS boards, breach lookups,
+1. **Sources** — shell on a host (macOS/Windows), read-only key-based SSH to GPU/CPU hosts (hardware counters, local-LLM status, assistant usage logs), a cloud VM and mesh-VPN control plane for the VPN stack, mailbox search, read-only finance connector, utility CSV exports, public APIs (employer ATS boards and live application-URL checks, breach lookups,
    price feeds), and a browser-capable agent for portals, including camera vendor portals whose clips are reviewed and summarized.
 2. **Skills** — procedural playbooks (this repo). Each defines scope, prerequisites, workflow, guardrails, and the exact report shape.
 3. **Orchestration** — a router (root `SKILL.md`) selects skills; scheduled routines and event triggers (for example "new email") run monitoring skills; a morning
@@ -55,9 +55,12 @@ flowchart LR
     MON2 -- "CSV subscription audit" --> OWNER
     RADAR -- "alert-only listings" --> OWNER
     DIME -- "educational estimate" --> OWNER
+    ROUTER --> JOBS[job-search-assistant]
     ROUTER --> RESUME[resume-and-ats-prep]
     ROUTER --> MEDREC[medical-record-organizer]
     ROUTER --> HOOPS[youth-basketball-playbook]
+    JOBS -. "ATS résumé checks and tailoring" .-> RESUME
+    JOBS -- "assisted applications after confirmation" --> OWNER
     RESUME -- "drafts for owner review, nothing submitted" --> OWNER
     MEDREC -- "local-only summaries, share only with consent" --> OWNER
     HOOPS -- "play sheets and rotation plan" --> OWNER

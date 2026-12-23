@@ -47,8 +47,8 @@ Use the shared placeholders defined in [README.md](README.md): `<MAC_USER>`, `<W
 | Beneficiaries, trust funding, estate paperwork | [trust-estate-check](skills/trust-estate-check/SKILL.md) |
 | Watching local marketplaces for items to buy, deal alerts and price comps (alert-only) | [marketplace-deal-radar](skills/marketplace-deal-radar/SKILL.md) |
 | "How much life insurance do I need?" (educational DIME estimate) | [life-insurance-needs](skills/life-insurance-needs/SKILL.md) |
-| Job postings, applications, interview prep, recruiter alerts | [job-search-assistant](skills/job-search-assistant/SKILL.md) |
-| Résumé writing, ATS checks, tailoring, cover letters, STAR stories, offer comparison | [resume-and-ats-prep](skills/resume-and-ats-prep/SKILL.md) |
+| Job postings, original ATS dates, assisted applications, interview prep, recruiter alerts | [job-search-assistant](skills/job-search-assistant/SKILL.md) |
+| Résumé writing, PDF/DOCX ATS audits, tailoring, cover letters, STAR stories, offer comparison | [resume-and-ats-prep](skills/resume-and-ats-prep/SKILL.md) |
 | Organizing raw medical records and lab reports offline into sourced summaries | [medical-record-organizer](skills/medical-record-organizer/SKILL.md) |
 | Youth basketball plays, fair playing-time rotations, printable play sheets | [youth-basketball-playbook](skills/youth-basketball-playbook/SKILL.md) |
 
@@ -58,7 +58,7 @@ Use the shared placeholders defined in [README.md](README.md): `<MAC_USER>`, `<W
 - **Remote access:** router-security-check (double NAT, exposure) → vpn-security-setup (build and verify) → torrent-security-automation (reuses the kill-switch and leak tests).
 - **Hardware watch:** create-your-own-miner (guardrails) ↔ ai-gpu-cpu-usage-widget (display, VRAM headroom for local models).
 - **Home energy:** solar-grid-monitor (watchdog) ↔ create-your-own-miner (peak-hour pause windows reuse the same tariff placeholders).
-- **Job hunt:** job-search-assistant (find and track postings) → resume-and-ats-prep (tailor, prep, compare offers).
+- **Job hunt:** job-search-assistant (original ATS postings, assisted apply, private log, recruiter alerts) → resume-and-ats-prep (canonical résumé, ATS file audit, tailor, interview stories, offer worksheet).
 - **Health records:** medical-record-organizer (sort raw records) → health-dashboard (day-to-day tracking).
 - **Morning dashboard:** each monitoring skill writes a small status snapshot that a summarizer reads; healthy days stay quiet.
 

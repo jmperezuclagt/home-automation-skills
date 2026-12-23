@@ -53,7 +53,7 @@ flowchart TD
 
     CAR --> C1[job-search-assistant]
     CAR --> C2[resume-and-ats-prep]
-    C1 -. résumé and interview prep .-> C2
+    C1 -. ATS résumé checks and tailoring .-> C2
 
     subgraph Guardrails
       G1[Read-only default]
@@ -89,10 +89,10 @@ Data flows: *sources* (shell on a host, mailbox, read-only finance connector, pu
 | 14 | [`personal-finance-monitor`](skills/personal-finance-monitor/SKILL.md) | finance | cloud agent | adapted | read-only | Duplicates, fees, subscriptions, refunds, net-worth reconciliation, alerts |
 | 15 | [`amazon-returns-audit`](skills/amazon-returns-audit/SKILL.md) | finance | cloud agent | battle-tested | read-only | Match returns to refunds across mail, cards, and retailer site |
 | 16 | [`trust-estate-check`](skills/trust-estate-check/SKILL.md) | life-ops | cloud agent | battle-tested | read-only | Beneficiary audit, trust funding check, deadlines, no-purchase cost options |
-| 17 | [`job-search-assistant`](skills/job-search-assistant/SKILL.md) | career | cloud agent | battle-tested | read-write + confirm | ATS collection, filters, shortlists, interview prep, recruiter-reply alerts |
+| 17 | [`job-search-assistant`](skills/job-search-assistant/SKILL.md) | career | cloud agent | battle-tested | read-write + confirm | Original ATS postings, live URL checks, résumé checklist, assisted apply with blockers, private log, interview prep, recruiter-reply alerts |
 | 18 | [`marketplace-deal-radar`](skills/marketplace-deal-radar/SKILL.md) | life-ops | macOS/Linux/Windows | design-only | read-only | Alert-only watching of local marketplaces for items you want, simple deal scoring against comparable listings, loopback-only setup; you always contact sellers yourself |
 | 19 | [`life-insurance-needs`](skills/life-insurance-needs/SKILL.md) | finance | macOS/Linux/Windows | design-only | read-only | Offline DIME (Debt, Income, Mortgage, Education) coverage-gap estimate with 5/10/15-year sensitivity; educational only, not a quote |
-| 20 | [`resume-and-ats-prep`](skills/resume-and-ats-prep/SKILL.md) | career | macOS/Linux/Windows + cloud agent | design-only | read-only | ATS-safe résumés, honest achievement bullets, job-posting match matrix, cover letters, STAR stories, offer comparison |
+| 20 | [`resume-and-ats-prep`](skills/resume-and-ats-prep/SKILL.md) | career | macOS/Linux/Windows + cloud agent | design-only | read-only | Canonical résumé pick, PDF/DOCX ATS audit, placeholder scan, evidence-based match matrix, profile consistency, STAR stories, expanded offer worksheet |
 | 21 | [`medical-record-organizer`](skills/medical-record-organizer/SKILL.md) | health | macOS/Linux/Windows | design-only | read-only + confirm | Local-only organizing of raw medical records: numbered folders, sealed originals, sourced notes, to-check list, summaries and lab trends |
 | 22 | [`youth-basketball-playbook`](skills/youth-basketball-playbook/SKILL.md) | life-ops | macOS/Linux/Windows | design-only | read-only | Simple youth plays, fair rotation and playing-time checks, printable one-play-per-page sheets, no real rosters |
 
@@ -112,7 +112,7 @@ The finance skill also has an optional **CSV subscription audit**, the dark-web 
 | home | 7–11 | Measure → guardrail → persist → report status JSON |
 | health | 12, 21 | Local-first data, read-only ingestion, no diagnosis |
 | finance / life-ops | 13–16, 18–19, 22 | Reconcile multiple sources → evidence-backed answer → owner confirmation |
-| career | 17, 20 | Collect public data → filter → shortlist → confirm before applying; tailor honest résumés and prep interviews |
+| career | 17, 20 | Collect original ATS postings → verify dates and live URLs → tailor an honest résumé → confirm before applying → log privately and watch for real recruiter replies |
 
 ## Quickstart
 1. **Pick a skill:** open [SKILL.md](SKILL.md) (the router) or browse `skills/<slug>/SKILL.md`.
@@ -136,6 +136,8 @@ The finance skill also has an optional **CSV subscription audit**, the dark-web 
 | `<OWNER_WAN_IP>` / `<OWNED_DOMAIN>` | Your own public address / a domain you own, for the optional external exposure check only (never shared) |
 | `<UTILITY>`, `<PEAK_START>`, `<PEAK_END>` | Utility and time-of-use windows |
 | `<TIMEZONE>` | Your IANA time zone |
+| `<PRIVATE_RESUME_DIR>` / `<APPLIED_LIST_PATH>` | Private résumé folder / private application log (never committed) |
+| `<COMP_FLOOR>` / `<COMPANY_BOARDS>` | Private pay floor / ATS board slugs for the job-search skill |
 | `<CAMERA_PORTAL_URL>` / `<CLIPS_DIR>` | Camera vendor web portal / local folder for downloaded clips |
 | `<LOCAL_TZ>` | Local time zone for camera-report timestamps |
 | `<TRASH_DAYS>` / `<STREET_SWEEP_DAY>` | Days trash collection / street sweeping normally happen |

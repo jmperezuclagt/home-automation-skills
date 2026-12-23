@@ -48,7 +48,7 @@ contain no hostnames, addresses, usernames, or paths.
 
 ## Résumés, health records, and youth rosters
 
-- **Résumés stay local.** Real résumés, cover letters, contact details, and application logs live in a private folder outside git. Only fictional samples appear in the repository, and nothing is submitted without the owner reviewing it.
+- **Résumés stay local.** Real résumés, cover letters, contact details, confirmation text, and application logs live in a private folder outside git. Only fictional samples appear in the repository. The default is to confirm every application before submit; a standing authorization, if the owner gives one, still holds any role that hits a blocker such as a legal attestation, custom essay, login gate, or relocation promise.
 - **Health records (PHI) stay local.** Medical records, notes, and summaries are kept on the owner's own computer, are never uploaded, pushed, or published without explicit consent that says where they go and who can see them, and are shared only after identifiers are stripped. Local HTML reports must not load external web fonts (for example Google Fonts) or trackers, and web lookups use medical terms only, never names.
 - **No real kids' rosters.** Youth coaching examples use player numbers or fictional names. Real rosters and children's full names or details never go in a public repository, and drafts that contain them are deleted after printing.
 

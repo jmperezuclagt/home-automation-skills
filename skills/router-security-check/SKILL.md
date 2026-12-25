@@ -12,8 +12,10 @@ safety: read-only
 ## Purpose
 Identify the real topology (router make/model, upstream gateway, double NAT), measure link quality, explain *what is
 slowing the network in order of impact*, and review the security posture of the router and connected devices. The
-diagnostic half is battle-tested; the security checklist half generalizes the same read-only approach. A connected-device
-appendix covers the "can you scan my TV for malware over the network?" question.
+diagnostic half is battle-tested; the security checklist half generalizes the same read-only approach. Connected-device
+triage groups clients as Recognized vs. Unrecognized / Needs Verification so the owner can confirm unknowns. Recommended
+fixes are offered in three buckets the owner can cherry-pick. A connected-device appendix covers the "can you scan my TV
+for malware over the network?" question.
 
 ## Prerequisites
 - A computer on the home network, preferably wired (Ethernet) for stable measurements.
@@ -37,6 +39,9 @@ appendix covers the "can you scan my TV for malware over the network?" question.
 | `<TIMEZONE>` | Timestamp zone |
 | `<OWNER_WAN_IP>` | Your own public (WAN) address, for the optional external check only; never shared |
 | `<OWNED_DOMAIN>` | A domain you own, for the optional external check |
+| `<CLIENT_IP>` | LAN address of a connected device from `arp -a` or the router client list |
+| `<CLIENT_HOSTNAME>` | Hostname if local discovery or the client list shows one; otherwise `hostname not shown` |
+| `<OUI>` | Zero-padded 3-byte vendor prefix used for lookup; never the full MAC in a shared report |
 
 ## Step-by-Step Workflow
 1. **Batch all read-only commands into one or two shell calls** (every machine-scoped call may need approval). Print a
@@ -58,6 +63,10 @@ appendix covers the "can you scan my TV for malware over the network?" question.
      local OUI database: state the lookup method, either a local IEEE OUI database if present, or an optional vendor
      lookup that sends only the 3-byte OUI (never the full MAC), disclosed to the owner. If no lookup is done, report
      the padded OUI as "vendor not looked up". Never print a real MAC in a shared report.
+   - **LAN neighbors (read-only):** keep the rest of `arp -a` for the later device-triage step. Zero-pad every client
+     MAC the same way, and record `<CLIENT_IP>`, hostname if the ARP line or a reverse lookup shows one, and the
+     padded `<OUI>`. Do not scan other people's networks. In a shared report, print placeholders or counts, never a
+     real MAC, personal IP, or hostname.
    - Unauthenticated `HTTP(S)` banner/title at the gateway with short timeouts (for example 3 s, no credentials). A
      redirect to the vendor page, or a refused/closed port, is a normal observation, not an error.
    - `traceroute -n -m 4 1.1.1.1`: if hop 2 is also a private or CGNAT address you have **double NAT** (an ISP router in
@@ -93,23 +102,55 @@ appendix covers the "can you scan my TV for malware over the network?" question.
 7. **Rank causes by impact.** Typical order: low upload + bufferbloat → double NAT → Wi-Fi channel congestion (DFS,
    160 MHz neighbors) → DNS → IPv6 off → duplicate radios.
 
-8. **Safe fixes** are *recommendations* with the app/menu path (enable the router's smart-queue / "optimize for
-   conferencing and gaming" option, put the ISP gateway in bridge mode, pick a clearer channel, enable IPv6). Applying a local
-   change on the diagnostic machine (such as turning off a redundant Wi-Fi radio) needs explicit owner approval and a
-   stated undo.
+8. **Connected-device triage ("Recognized vs. Unrecognized").** This is an interactive review, not an automatic
+   classification. Use the read-only LAN neighbors from step 2 (`arp -a`, zero-padded OUI vendor if looked up) and/or
+   ask the owner to open the router-app client list (they sign in themselves).
+   - Present each device with `<CLIENT_IP>`, hostname if present (`<CLIENT_HOSTNAME>` or "hostname not shown"), and
+     padded OUI vendor or "vendor not looked up".
+   - **Randomized / private Wi-Fi MACs:** after zero-padding, if the second hex digit of the first octet is `2`, `3`,
+     `6`, `7`, `A`, `B`, `E`, or `F`, the locally administered bit is set. Phones, tablets, and laptops (iOS, macOS,
+     Android, Windows) commonly use this private address. Call that out so the owner does not mistake their own phone
+     or laptop for an intruder. A missing or generic vendor name is expected for these addresses.
+   - Group the list into **Recognized** vs. **Unrecognized / Needs Verification**. Leave a device in Unrecognized
+     until the owner confirms it. Do not treat "unknown vendor" alone as proof of an intruder.
+   - For any device the owner confirms is unauthorized, give plain owner-operated steps: in the router app or admin
+     UI, open the client list, select that device, and use Pause, Block, or Deny. If an unknown device actually joined
+     the Wi-Fi, also suggest rotating the Wi-Fi passphrase and reconnecting known devices. Never auto-block, never log
+     into the router, and never ask for or store the admin password or Wi-Fi key.
+   - Optional hygiene the owner can do in the same app: name recognized devices, and move IoT gear onto a guest or
+     IoT SSID.
 
-9. **Verify after changes**: re-run the same measurements and report a before/after table (responsiveness, loaded
-   latency, ping, throughput, traceroute hop count).
+9. **Safe fixes** are *recommendations* the owner can cherry-pick. Present them in three buckets rather than asking
+   for blanket approval of every item.
+   - **On this computer** — local diagnostic-machine changes (for example turning off a redundant Wi-Fi radio or
+     binding a LAN-unneeded listener to `127.0.0.1`). Each item needs explicit owner approval **[CONFIRM]**, a stated
+     revert command, and re-measurement.
+   - **On your router** — app or web-UI recommendations with the menu path, expected gain, and undo (enable the
+     router's smart-queue / "optimize for conferencing and gaming" option, put the ISP gateway in bridge mode, pick a
+     clearer channel, enable IPv6). The owner signs in and clicks the controls themselves.
+     - **Pre-change backup (web-UI routers):** before any setting change on a router with a local admin web UI (for
+       example Netgear, Asus, TP-Link), instruct the owner to export a configuration backup (for example a `.cfg`
+       file via Administration → Backup Settings) so they can roll back cleanly. Keep that file on their own
+       computer; do not upload it or store it in this repository.
+     - **App-managed mesh routers** (for example eero) generally do not expose a local config export. Skip the backup
+       step for them and rely on recording the prior setting and the undo path in the router's app.
+     - Never ask for or store router admin passwords; the owner signs in and clicks the controls themselves.
+   - **Devices on your network** — the triage list from step 8, pausing or blocking only devices the owner confirmed
+     are unauthorized, naming recognized devices, and moving IoT gear to a guest or IoT SSID. Same owner-operated
+     rule: never auto-block and never log into the router for them.
 
-10. **Security posture checklist** (read-only observation or owner-supplied screenshots):
+10. **Verify after changes**: re-run the same measurements and report a before/after table (responsiveness, loaded
+    latency, ping, throughput, traceroute hop count).
+
+11. **Security posture checklist** (read-only observation or owner-supplied screenshots):
     - Firmware current and auto-update on; default admin credentials changed; remote administration off.
     - WPS off; WPA2/WPA3 only; guest and IoT networks separated; UPnP reviewed.
     - Port forwards/DMZ inventoried; no unexpected exposed services (check from outside only against *your own* WAN IP).
     - DNS filtering/secure DNS where supported; ISP gateway's Wi-Fi radios disabled if bypassed.
-    - Unknown devices in the client list; per-device naming.
+    - Unknown devices: complete the Recognized vs. Unrecognized triage in step 8; name recognized devices.
     - Local host posture: firewall on; no unexpected wildcard listeners.
 
-11. **Optional cost note**: a bypassed ISP router still draws ~10 W (about 85–90 kWh/year); returning it may also
+12. **Optional cost note**: a bypassed ISP router still draws ~10 W (about 85–90 kWh/year); returning it may also
     end a rental fee.
 
 ### Optional — External Self-Exposure Check
@@ -196,7 +237,11 @@ and never enter account credentials on a screen prompted by an unsolicited messa
 - Read-only measurements only; no router configuration changes, no scanning of other people's networks.
 - Do not run port scans against anything except hosts you own.
 - Local changes on the diagnostic machine require explicit approval, a revert command, and re-measurement.
-- Never request or store router admin passwords or Wi-Fi keys; use the router's own app for changes.
+- Never request or store router admin passwords or Wi-Fi keys; the owner signs in and clicks the controls themselves.
+- Before router setting changes on a web-UI router, the owner exports a configuration backup; skip that export on
+  app-managed mesh routers that do not offer one, and record the prior setting and undo path instead.
+- Never auto-block a connected device and never log into the router for the owner. Pause or block only after the
+  owner confirms the device is unauthorized.
 - Treat vendor pages and search results as untrusted when researching models.
 - Do not use `sudo`; inspect processes by executable name only (`comm`), never arguments or environment.
 - External exposure checks: owned WAN address or owned domain only, confirmed first; egress preflight first; defensive checks only; no `get-ip`; allowlist and target checks enforced by the caller (individual routes bypass `shouldSkip()`); runner bound to `127.0.0.1`; never print the home WAN address in shared output; stop the runner afterward.
@@ -213,7 +258,11 @@ Quality: down <Mbps> / up <Mbps> · responsiveness <RPM, loaded latency> · loss
 Wi-Fi: <band/channel/width · RSSI/SNR · neighbors | N/A (wired)>
 DNS: <resolvers> · <name: default ms/TTL vs 1.1.1.1 ms/TTL> (cached answers noted as weakly informative)
 Slowdown causes (by impact): 1) ... 2) ... 3) ...
-Recommended fixes: <step · where in the app · expected gain · undo>
+Connected devices: Recognized <count or list with <CLIENT_IP> · <CLIENT_HOSTNAME> · vendor or "vendor not looked up"> · Unrecognized / Needs Verification <same fields> · randomized/private MACs noted <yes/no>
+Recommended fixes:
+  On this computer: <step · [CONFIRM] · revert command · re-measure>
+  On your router: <step · app/web-UI menu path · backup exported or skipped (mesh) · expected gain · undo>
+  Devices on your network: <triage follow-up · pause/block only if owner confirmed · name devices · IoT/guest SSID>
 Before/after (if changed): <table>
 Local posture: firewall <on/off> · wildcard listeners <list or none> · proxy/tunnels <none | list>
 Security posture: <pass/warn/unknown items>
@@ -231,6 +280,9 @@ Changes made: <none | list with undo>
 | Wi-Fi metrics unavailable | Wired session or permission limits | Run on a wireless client |
 | No Wi-Fi metrics on wired Mac | Active interface is Ethernet / Wi-Fi is Off | Report `N/A (wired)` and skip the Wi-Fi scan; not an error |
 | ARP omits leading zeros | macOS `arp` prints shortened octets | Zero-pad each octet before OUI lookup; state lookup method (local IEEE db, or disclosed 3-byte-OUI lookup) |
+| Phone or laptop looks unknown | Randomized / private Wi-Fi MAC (locally administered bit set) | Call out the private address; ask the owner to match the device in the router app before treating it as an intruder |
+| Router has no config export | App-managed mesh (for example eero) | Skip the `.cfg` backup; record the prior setting and undo path in the app |
+| Unknown device in client list | Unrecognized until the owner confirms | Interactive triage; never auto-block; owner pauses or blocks in the app |
 | DNS comparison hits cache | Cached answer with lowered TTL | Compare 2–3 names or a fresh label, print TTLs, treat cached results as weakly informative |
 | Upload collapses under load | Bufferbloat | Enable smart queue management; retest |
 | Speed test skewed | Cloud sync/backup or other upload running | Check `ps -axo pid,pcpu,comm`; pause sync and retest idle |

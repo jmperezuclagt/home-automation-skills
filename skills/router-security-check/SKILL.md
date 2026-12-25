@@ -71,6 +71,14 @@ for malware over the network?" question.
      redirect to the vendor page, or a refused/closed port, is a normal observation, not an error.
    - `traceroute -n -m 4 1.1.1.1`: if hop 2 is also a private or CGNAT address you have **double NAT** (an ISP router in
      front of your own router). A public hop 2 means no double NAT.
+   - **Cable-modem MAC lock:** when the owner bypasses the ISP router and wires their own router straight to a cable
+     modem, the modem often stays locked to the previous router's MAC and will not hand out a lease until power-cycled
+     in order: power off both the modem and the new router, disconnect the old ISP router, wait about 60 seconds,
+     connect the modem straight to the new router, power on the modem first and wait until it is online, then power on
+     the new router. If it still fails, use **Restart Equipment** in the ISP app. The owner does this themselves.
+   - **Mesh bridge-mode tradeoff:** putting your own mesh router (for example eero) into bridge mode also removes
+     double NAT, but you lose that router's smart-queue / bufferbloat control (SQM)—so bridging or removing the ISP
+     gateway is preferable when possible.
 
 3. **Wi-Fi health: wired-vs-wireless branch first.**
    - Determine the link type from `<SERVICE>` / hardware port and `networksetup -getairportpower <WIFI_IFACE>`.
@@ -127,7 +135,9 @@ for malware over the network?" question.
      revert command, and re-measurement.
    - **On your router** — app or web-UI recommendations with the menu path, expected gain, and undo (enable the
      router's smart-queue / "optimize for conferencing and gaming" option, put the ISP gateway in bridge mode, pick a
-     clearer channel, enable IPv6). The owner signs in and clicks the controls themselves.
+     clearer channel, enable IPv6). Prefer bridging or removing the ISP gateway over putting your own mesh router in
+     bridge mode, which drops that mesh router's SQM. After a cable-modem bypass, follow the MAC-lock power-cycle
+     order in step 2 if the new router gets no WAN lease. The owner signs in and clicks the controls themselves.
      - **Pre-change backup (web-UI routers):** before any setting change on a router with a local admin web UI (for
        example Netgear, Asus, TP-Link), instruct the owner to export a configuration backup (for example a `.cfg`
        file via Administration → Backup Settings) so they can roll back cleanly. Keep that file on their own
@@ -277,6 +287,8 @@ Changes made: <none | list with undo>
 | `networkQuality` missing | Older macOS | Use a speed-test CLI and `ping -c` under load |
 | Gateway gives no banner | App-managed mesh router | Identify by MAC vendor and traceroute only |
 | Modem status page unreachable | Router in front of modem | Check from the modem's own side or ISP app |
+| New router gets no WAN lease after removing the ISP router | Cable modem still locked to the previous router's MAC | Power off modem and new router, disconnect the old ISP router, wait ~60 s, connect modem to the new router, power on the modem until online, then power on the new router; or use Restart Equipment in the ISP app |
+| Double NAT gone after mesh bridge mode, but bufferbloat returns | Mesh router in bridge mode loses its SQM | Prefer bridging or removing the ISP gateway when possible so the mesh router can keep smart-queue control |
 | Wi-Fi metrics unavailable | Wired session or permission limits | Run on a wireless client |
 | No Wi-Fi metrics on wired Mac | Active interface is Ethernet / Wi-Fi is Off | Report `N/A (wired)` and skip the Wi-Fi scan; not an error |
 | ARP omits leading zeros | macOS `arp` prints shortened octets | Zero-pad each octet before OUI lookup; state lookup method (local IEEE db, or disclosed 3-byte-OUI lookup) |
